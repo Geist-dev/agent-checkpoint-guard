@@ -1,0 +1,23 @@
+name: Agent Checkpoint Guard
+description: Detect changed tool-result bindings across an AI-agent save/load round trip
+inputs:
+  baseline:
+    description: Path to the before-save JSON request
+    required: true
+  candidate:
+    description: Path to the after-load JSON request
+    required: true
+  format:
+    description: openai or anthropic
+    required: false
+    default: openai
+runs:
+  using: composite
+  steps:
+    - name: Compare saved message histories
+      shell: bash
+      env:
+        CHECKPOINT_BASELINE: ${{ inputs.baseline }}
+        CHECKPOINT_CANDIDATE: ${{ inputs.candidate }}
+        CHECKPOINT_FORMAT: ${{ inputs.format }}
+      run: python3 "$GITHUB_ACTION_PATH/checkpoint_guard.py" compare --format "$CHECKPOINT_FORMAT" -- "$CHECKPOINT_BASELINE" "$CHECKPOINT_CANDIDATE"

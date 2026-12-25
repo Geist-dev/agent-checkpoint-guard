@@ -1,0 +1,44 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Compare the two regional forecasts."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "north2",
+          "type": "function",
+          "function": {
+            "name": "forecast",
+            "arguments": "{\"region\":\"north\"}"
+          }
+        },
+        {
+          "id": "south2",
+          "type": "function",
+          "function": {
+            "name": "forecast",
+            "arguments": "{\"region\":\"south\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "south2",
+      "content": "clear"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "north2",
+      "content": "rain"
+    },
+    {
+      "role": "assistant",
+      "content": "Forecasts received."
+    }
+  ]
+}

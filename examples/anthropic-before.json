@@ -1,0 +1,52 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Compare the two regional forecasts."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Checking."
+        },
+        {
+          "type": "tool_use",
+          "id": "north1",
+          "name": "forecast",
+          "input": {
+            "region": "north"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "south1",
+          "name": "forecast",
+          "input": {
+            "region": "south"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "north1",
+          "content": "rain"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "south1",
+          "content": "clear"
+        },
+        {
+          "type": "text",
+          "text": "What do you recommend?"
+        }
+      ]
+    }
+  ]
+}
